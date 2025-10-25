@@ -12,8 +12,9 @@
 
     .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 20px; width: min(1200px, 94vw); margin: 0 auto 60px; }
     .card-item { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .thumb { aspect-ratio: 16/10; background: linear-gradient(120deg, rgba(108,99,255,.25), rgba(108,99,255,.05)); display: grid; place-items: center; color: rgba(255,255,255,.4); font-weight: 700; font-size: 24px; }
-    .thumb small { font-weight: 600; opacity: .7; }
+    .thumb { position: relative; aspect-ratio: 16/10; overflow: hidden; background: linear-gradient(120deg, rgba(108,99,255,.25), rgba(108,99,255,.05)); }
+    .thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .thumb small { position: absolute; left: 10px; bottom: 8px; font-weight: 600; opacity: .8; color: rgba(255,255,255,.9); text-shadow: 0 1px 2px rgba(0,0,0,.4); }
     .meta { padding: 14px 14px 16px; display: grid; gap: 6px; }
     .meta h3 { margin: 0; font-size: 16px; }
     .meta p { margin: 0; color: var(--muted); font-size: 13px; }
@@ -33,11 +34,12 @@
     </div>
 
     <section id="templates" class="grid" aria-label="Template Gallery">
-      <!-- Items are static for now; thumbnails optional -->
+      <!-- Card 001: static example with live preview -->
       <article class="card-item">
-        <a class="thumb" href="./templates/001-parallax-aurora/" aria-label="Open template 001">
-          001<br><small>Parallax Aurora</small>
-        </a>
+        <div class="thumb" aria-label="Preview template 001">
+          <iframe src="about:blank" data-src="./templates/001-parallax-aurora/" loading="lazy" title="Preview 001 · Parallax Aurora"></iframe>
+          <small>001 · Parallax Aurora</small>
+        </div>
         <div class="meta">
           <h3>001 · Parallax Aurora</h3>
           <p>Animated pieces with parallax depth and soft glow.</p>
@@ -48,35 +50,7 @@
         </div>
       </article>
 
-      <!-- Auto-generated themed templates 002–050 -->
-      
-      <article class="card-item">
-        <a class="thumb" href="./templates/002-themed/" aria-label="Open template 002">002<br><small>Themed</small></a>
-        <div class="meta"><h3>002 · Themed</h3><p>Glitch + neon styled 404 page.</p>
-          <div class="actions"><a class="btn" href="./templates/002-themed/">Preview</a><a class="btn secondary" href="./templates/002-themed/index.html" download>Download</a></div>
-        </div>
-      </article>
-      <article class="card-item">
-        <a class="thumb" href="./templates/003-themed/" aria-label="Open template 003">003<br><small>Themed</small></a>
-        <div class="meta"><h3>003 · Themed</h3><p>Glitch + neon styled 404 page.</p>
-          <div class="actions"><a class="btn" href="./templates/003-themed/">Preview</a><a class="btn secondary" href="./templates/003-themed/index.html" download>Download</a></div>
-        </div>
-      </article>
-      <article class="card-item">
-        <a class="thumb" href="./templates/004-themed/" aria-label="Open template 004">004<br><small>Themed</small></a>
-        <div class="meta"><h3>004 · Themed</h3><p>Glitch + neon styled 404 page.</p>
-          <div class="actions"><a class="btn" href="./templates/004-themed/">Preview</a><a class="btn secondary" href="./templates/004-themed/index.html" download>Download</a></div>
-        </div>
-      </article>
-      <article class="card-item">
-        <a class="thumb" href="./templates/005-themed/" aria-label="Open template 005">005<br><small>Themed</small></a>
-        <div class="meta"><h3>005 · Themed</h3><p>Glitch + neon styled 404 page.</p>
-          <div class="actions"><a class="btn" href="./templates/005-themed/">Preview</a><a class="btn secondary" href="./templates/005-themed/index.html" download>Download</a></div>
-        </div>
-      </article>
-      
-      <!-- Template cards continue similarly up to 050 -->
-      
+      <!-- Themed templates 002–050 are rendered below via JS -->
     </section>
 
     <div id="usage" class="card" style="margin: 0 20px 80px;">
@@ -92,30 +66,72 @@
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a> · <span class="js-year"></span></div>
   <script src="./assets/js/base.js"></script>
   <script>
-    // Render template cards 002–050
+    // Render template cards 002–050 with unique titles/descriptions and live preview
     (function () {
       var grid = document.getElementById('templates');
       if (!grid) return;
       function pad(n) { return String(n).padStart(3, '0'); }
-      for (var i = 2; i <= 50; i++) {
-        var id = pad(i);
+
+      // Lazy-load iframes only when in view
+      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var iframe = entry.target;
+          var src = iframe.getAttribute('data-src');
+          if (src) {
+            iframe.src = src;
+            iframe.removeAttribute('data-src');
+          }
+          io.unobserve(iframe);
+        });
+      }, { rootMargin: '200px 0px' }) : null;
+
+      function createCard(id) {
+        var href = './templates/' + id + '-themed/';
         var article = document.createElement('article');
         article.className = 'card-item';
         article.innerHTML = [
-          '<a class="thumb" href="./templates/' + id + '-themed/" aria-label="Open template ' + id + '">',
-          id + '<br><small>Themed</small>',
-          '</a>',
-          '<div class="meta">',
-          '<h3>' + id + ' · Themed</h3>',
-          '<p>Glitch + neon styled 404 page.</p>',
-          '<div class="actions">',
-          '<a class="btn" href="./templates/' + id + '-themed/">Preview</a>',
-          '<a class="btn secondary" href="./templates/' + id + '-themed/index.html" download>Download</a>',
+          '<div class="thumb" aria-label="Preview template ' + id + '">',
+          '  <iframe src="about:blank" data-src="' + href + '" loading="lazy" title="Preview ' + id + '"></iframe>',
+          '  <small>' + id + ' · Loading…</small>',
           '</div>',
+          '<div class="meta">',
+          '  <h3>' + id + ' · Loading…</h3>',
+          '  <p>Loading details…</p>',
+          '  <div class="actions">',
+          '    <a class="btn" href="' + href + '">Preview</a>',
+          '    <a class="btn secondary" href="' + href + 'index.html" download>Download</a>',
+          '  </div>',
           '</div>'
         ].join('');
         grid.appendChild(article);
+
+        var iframe = article.querySelector('iframe');
+        if (io && iframe) io.observe(iframe); else if (iframe && iframe.dataset.src) iframe.src = iframe.dataset.src;
+
+        // Fetch template HTML to extract title and description
+        fetch(href + 'index.html').then(function (res) { return res.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var rawTitle = (doc.querySelector('title') || {}).textContent || '';
+          var name = rawTitle.replace(/^\s*404\s*[\u2013\-]\s*/i, '').trim() || ('Template ' + id);
+          var descEl = doc.querySelector('.themed-subtitle, .subtitle, main p, body p');
+          var desc = descEl && descEl.textContent ? descEl.textContent.trim() : '';
+          if (!desc) desc = 'A unique styled 404 page.';
+          if (desc.length > 140) desc = desc.slice(0, 137) + '…';
+
+          var h3 = article.querySelector('.meta h3');
+          var p = article.querySelector('.meta p');
+          var label = article.querySelector('.thumb small');
+          if (h3) h3.textContent = id + ' · ' + name;
+          if (p) p.textContent = desc;
+          if (label) label.textContent = id + ' · ' + name;
+          iframe && iframe.setAttribute('title', 'Preview ' + id + ' · ' + name);
+        }).catch(function () {
+          // Leave fallback text
+        });
       }
+
+      for (var i = 2; i <= 50; i++) createCard(pad(i));
     })();
   </script>
 </body>
