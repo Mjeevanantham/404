@@ -1,44 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 014</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Diagonal Slab</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(158, 90%, 60%);
-    }
+    body { min-height:100vh; margin:0; background:#0f1116; display:grid; place-items:center; overflow:hidden; }
+    .slab { position:fixed; inset:-20% -10% 40% -10%; background: linear-gradient(135deg, #6c63ff, #ff6ea8); transform: rotate(-10deg); filter: blur(6px); opacity:.65; }
+    .content { position:relative; z-index:1; text-align:center; padding: 32px; }
+    .title { font-size: clamp(72px, 14vw, 180px); line-height:.8; letter-spacing:-0.04em; }
+    .subtitle { color:#c0c6d8; margin-top:10px; max-width:60ch; }
+    .actions { margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
-    </section>
+<body>
+  <div class="slab" aria-hidden="true"></div>
+  <main class="content">
+    <h1 class="title">404</h1>
+    <p class="subtitle">The route you’re looking for was cut off. Try another path.</p>
+    <div class="actions">
+      <a class="btn" href="/">Go Home</a>
+      <button class="btn secondary" data-back>Go Back</button>
+    </div>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

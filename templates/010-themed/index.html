@@ -1,44 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 010</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Cards Masonry</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(10, 90%, 60%);
-    }
+    body { min-height:100vh; background:#0f1116; margin:0; display:grid; grid-template-rows: auto 1fr auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid rgba(255,255,255,.06); }
+    main { padding:24px; }
+    .grid { column-count: 3; column-gap: 14px; max-width:1200px; margin: 0 auto; }
+    .card { break-inside: avoid; background:#121729; border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:16px; margin:0 0 14px; box-shadow: var(--shadow); }
+    .badge { display:inline-block; padding:4px 8px; border-radius:999px; background:#1d2441; color:#9fb1ff; font-size:12px; font-weight:700; letter-spacing:.04em; }
+    .title { font-size: clamp(48px, 8vw, 100px); margin:8px 0; }
+    .muted { color:#a5adc2; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    footer { padding:16px 24px; color:#a5adc2; }
+    @media (max-width: 900px) { .grid { column-count:2; } }
+    @media (max-width: 600px) { .grid { column-count:1; } }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
+<body>
+  <header>
+    <div class="badge">Status: 404</div>
+    <nav class="actions">
+      <a class="btn" href="/">Home</a>
+      <button class="btn secondary" data-back>Back</button>
+    </nav>
+  </header>
+  <main>
+    <section class="grid">
+      <article class="card"><h2>What happened?</h2><p class="muted">We couldn’t find the page you requested. It might have been removed or relocated.</p></article>
+      <article class="card"><h2>Try these</h2><ul class="muted"><li>Check the URL for typos</li><li>Go back to the previous page</li><li>Visit the homepage</li></ul></article>
+      <article class="card"><h1 class="title">404</h1><p class="muted">Content not found</p></article>
+      <article class="card"><h2>Need help?</h2><p class="muted">Contact support if the issue persists and include the link that led here.</p></article>
+      <article class="card"><h2>Popular pages</h2><p class="muted">Home • Blog • Docs • Pricing • Contact</p></article>
     </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
-  <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
+  <footer>Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></footer>
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

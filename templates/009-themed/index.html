@@ -1,44 +1,34 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 009</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Photo Hero</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(333, 90%, 60%);
-    }
+    :root { --overlay: rgba(10, 12, 18, .55); }
+    body { min-height:100vh; margin:0; }
+    .hero { min-height:100vh; position:relative; display:grid; place-items:center; color:#fff; }
+    .hero::before { content:""; position:absolute; inset:0; background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat; filter: grayscale(.1) contrast(1.05) brightness(.9); }
+    .hero::after { content:""; position:absolute; inset:0; background: var(--overlay); }
+    .content { position:relative; text-align:center; padding: 32px; width:min(900px, 92vw); }
+    .title { font-size: clamp(64px, 12vw, 160px); line-height:.85; letter-spacing:-0.035em; }
+    .subtitle { margin-top:12px; color: rgba(255,255,255,.85); }
+    .actions { margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
+<body>
+  <main class="hero">
+    <section class="content">
+      <h1 class="title">404</h1>
+      <p class="subtitle">Looks stunning, but the page you need isn’t here.</p>
+      <div class="actions">
         <a class="btn" href="/">Go Home</a>
         <button class="btn secondary" data-back>Go Back</button>
       </div>
     </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

@@ -1,44 +1,45 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 003</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Terminal</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(111, 90%, 60%);
-    }
+    :root { --green: #00ff88; --bg: #0a0d0b; }
+    html, body { height: 100%; }
+    body { background: var(--bg); color: var(--green); }
+    .crt { position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient( to bottom, rgba(0,0,0,.2) 0 2px, transparent 2px 4px ); mix-blend-mode: overlay; opacity: .2; }
+    .screen { min-height: 100vh; display: grid; align-content: center; padding: 32px; }
+    .term { width: min(980px, 92vw); background: #000; border: 1px solid rgba(0,255,135,.3); box-shadow: 0 0 0 1px rgba(0,255,135,.16), 0 20px 60px rgba(0,0,0,.6); border-radius: 10px; padding: 22px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+    .prompt { color: #85ffc7; }
+    .cursor { display: inline-block; width: 10px; height: 1em; background: var(--green); animation: blink 1s steps(2) infinite; vertical-align: -3px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn.ghost { --btn-bg: transparent; --btn-fg: var(--green); outline: 1px solid rgba(0,255,135,.35); box-shadow: none; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
+<body>
+  <div class="crt"></div>
+  <main class="screen">
+    <section class="term" role="region" aria-label="terminal window">
+      <pre aria-hidden="true">jeeva@host:~$</pre>
+      <pre><span class="prompt">$</span> fetch /requested/page
+404 Not Found
+reason: resource-missing
+trace-id: <span class="prompt">0x</span>7f9a2c
+      </pre>
+      <pre><span class="prompt">$</span> help 404
+This path does not exist. Check the URL or head home.
+      </pre>
+      <div class="actions">
+        <a class="btn" href="/">Home</a>
+        <button class="btn ghost" data-back>Back</button>
       </div>
     </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
 

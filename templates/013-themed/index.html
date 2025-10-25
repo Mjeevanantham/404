@@ -1,44 +1,38 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 013</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Newspaper</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(121, 90%, 60%);
-    }
+    body { min-height:100vh; background:#f5f5f5; color:#222; margin:0; padding:24px; }
+    .paper { width:min(1000px, 96vw); margin: 0 auto; background:white; border:1px solid #ddd; box-shadow: 0 20px 50px rgba(0,0,0,.08); padding:24px; }
+    .masthead { font-family: 'Georgia', 'Times New Roman', serif; font-size: clamp(48px, 8vw, 96px); text-align:center; letter-spacing:.02em; border-bottom: 2px solid #222; padding-bottom: 8px; }
+    .subhead { text-align:center; font-family: 'Georgia', serif; color:#444; margin:8px 0 16px; }
+    .columns { column-count: 3; column-gap: 22px; font-family: 'Georgia', serif; font-size: 16px; line-height: 1.6; color:#333; }
+    .lede { font-size: 22px; font-weight: bold; }
+    .badge { display:inline-block; background:#222; color:#fff; font-family: ui-sans-serif, system-ui, -apple-system; padding:4px 8px; border-radius: 999px; font-size:12px; }
+    .actions { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+    @media (max-width: 900px) { .columns { column-count: 2; } }
+    @media (max-width: 600px) { .columns { column-count: 1; } }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
+<body>
+  <article class="paper" aria-label="newspaper">
+    <h1 class="masthead">404 Gazette</h1>
+    <p class="subhead">Extra! Extra! Page goes missing, readers baffled.</p>
+    <div class="columns">
+      <p class="lede">In a shocking turn of events, the requested page did not make it to print today.</p>
+      <p>Editors suggest checking the address, returning to the homepage, or using the site navigation to locate the intended content.</p>
+      <p><span class="badge">Status 404</span> We regret the inconvenience and are working hard to make sure this does not happen again.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/">Home</a>
+      <button class="btn secondary" data-back>Back</button>
+    </div>
+  </article>
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

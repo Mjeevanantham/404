@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 005</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Gradient Mesh</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(185, 90%, 60%);
+    body { min-height: 100vh; background: #0e0e15; position: relative; overflow: hidden; }
+    .mesh { position: fixed; inset: -20%; filter: blur(40px) saturate(1.15); opacity: .9; z-index: -1; }
+    .mesh::before, .mesh::after { content: ""; position: absolute; inset: 0; }
+    .mesh::before { background:
+      radial-gradient(35% 30% at 20% 20%, #ff7a7a 0%, transparent 60%),
+      radial-gradient(35% 35% at 80% 20%, #7affc9 0%, transparent 60%),
+      radial-gradient(40% 35% at 50% 80%, #7aa4ff 0%, transparent 60%);
     }
+    .mesh::after { background:
+      radial-gradient(30% 25% at 70% 60%, #ffd36e 0%, transparent 60%),
+      radial-gradient(28% 28% at 30% 70%, #b07aff 0%, transparent 60%);
+      mix-blend-mode: screen;
+    }
+    .center { min-height: 100vh; display: grid; place-items: center; padding: 32px; }
+    .card { width: min(920px, 92vw); background: rgba(20,20,30,.62); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 18px; padding: clamp(24px, 4vw, 56px); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    .title { font-size: clamp(68px, 12vw, 160px); line-height: .9; letter-spacing: -0.03em; }
+    .subtitle { margin-top: 12px; color: #c9c9d9; max-width: 60ch; }
+    .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
+<body>
+  <div class="mesh" aria-hidden="true"></div>
+  <main class="center">
+    <section class="card">
+      <h1 class="title">404</h1>
+      <p class="subtitle">The page drifted into the gradient. Try heading back to safer ground.</p>
+      <div class="actions">
         <a class="btn" href="/">Go Home</a>
         <button class="btn secondary" data-back>Go Back</button>
       </div>
     </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-
