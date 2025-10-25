@@ -1,44 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 008</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Minimal Centered</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(296, 90%, 60%);
-    }
+    body { min-height:100vh; display:grid; place-items:center; background:#0f1116; padding:32px; }
+    .card { width:min(780px,92vw); background:#0f1420; border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:38px; box-shadow: var(--shadow); }
+    h1 { font-size: clamp(60px, 12vw, 150px); margin:0; }
+    p { color:#b7bdcf; margin:10px 0 0; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
+<body>
+  <section class="card">
+    <h1>404</h1>
+    <p>We can’t find that page. It might have been removed, renamed, or moved.</p>
+    <div class="actions">
+      <a class="btn" href="/">Go Home</a>
+      <button class="btn secondary" data-back>Go Back</button>
+    </div>
+  </section>
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

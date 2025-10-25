@@ -1,44 +1,52 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 007</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Outline Display</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(259, 90%, 60%);
+    :root { --bg1:#0b0d16; --bg2:#121635; --stroke:#8ab6ff; }
+    body { min-height:100vh; margin:0; background:
+      radial-gradient(60% 80% at 100% 0%, #1a2148 0%, transparent 60%),
+      radial-gradient(40% 60% at 0% 100%, #151a2e 0%, transparent 60%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid; place-items:center; padding:32px;
     }
+    .stage { width:min(1100px,94vw); text-align:center; position:relative; }
+    .kicker { color:#9ec2ff; text-transform:uppercase; letter-spacing:.18em; font-weight:800; font-size:12px; }
+    .display { font-size: clamp(96px, 18vw, 280px); line-height:.8; letter-spacing:-0.04em; color:transparent; filter: drop-shadow(0 12px 40px rgba(0,0,0,.5)); }
+    @supports (-webkit-text-stroke: 2px var(--stroke)) {
+      .display { -webkit-text-stroke: 2px var(--stroke); }
+    }
+    @supports not (-webkit-text-stroke: 2px var(--stroke)) {
+      .display { color: #0f132c; text-shadow:
+        0 2px 0 var(--stroke), 2px 0 0 var(--stroke), 0 -2px 0 var(--stroke), -2px 0 0 var(--stroke),
+        2px 2px 0 var(--stroke), -2px 2px 0 var(--stroke), 2px -2px 0 var(--stroke), -2px -2px 0 var(--stroke);
+      }
+    }
+    .subtitle { color:#c4c8de; max-width:60ch; margin:10px auto 0; }
+    .grid-lines { position:absolute; inset:-40px; pointer-events:none; opacity:.15; background:
+      linear-gradient(transparent 23px, rgba(255,255,255,.5) 24px),
+      linear-gradient(90deg, transparent 23px, rgba(255,255,255,.5) 24px);
+      background-size:24px 24px;
+      mask: radial-gradient(ellipse at center, black 40%, transparent 75%);
+    }
+    .actions { margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
-    </section>
+<body>
+  <main class="stage">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <span class="kicker">Missing route</span>
+    <h1 class="display">404</h1>
+    <p class="subtitle">We looked everywhere. That address doesn’t resolve to a page in this site.</p>
+    <div class="actions">
+      <a class="btn" href="/">Go Home</a>
+      <button class="btn secondary" data-back>Go Back</button>
+    </div>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

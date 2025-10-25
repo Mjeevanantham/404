@@ -1,44 +1,34 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 016</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Night Sky</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(232, 90%, 60%);
-    }
+    body { min-height:100vh; margin:0; background:#070910; color:#eaeaf2; display:grid; place-items:center; overflow:hidden; }
+    .stars, .stars2 { position:fixed; inset:-100vh -100vw; background-repeat: repeat; pointer-events:none; }
+    .stars { background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.8) 99%, transparent), radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,.7) 99%, transparent), radial-gradient(2px 2px at 150px 80px, rgba(255,255,255,.6) 99%, transparent); background-size: 200px 200px; animation: drift 60s linear infinite; opacity:.6; }
+    .stars2 { background-image: radial-gradient(1px 1px at 50px 100px, rgba(255,255,255,.6) 99%, transparent), radial-gradient(2px 2px at 120px 40px, rgba(255,255,255,.7) 99%, transparent), radial-gradient(1px 1px at 180px 160px, rgba(255,255,255,.5) 99%, transparent); background-size: 220px 220px; animation: drift 90s linear infinite reverse; opacity:.45; }
+    @keyframes drift { to { transform: translate(200px, 200px); } }
+    .panel { position:relative; text-align:center; background: rgba(20,24,36,.5); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 28px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--shadow); }
+    .title { font-size: clamp(64px, 12vw, 160px); line-height:.85; letter-spacing:-0.035em; }
+    .subtitle { color:#bcc3d7; margin-top: 10px; }
+    .actions { margin-top: 18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
-      </div>
-    </section>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars2" aria-hidden="true"></div>
+  <main class="panel">
+    <h1 class="title">404</h1>
+    <p class="subtitle">That page is lost in the stars.</p>
+    <div class="actions">
+      <a class="btn" href="/">Go Home</a>
+      <button class="btn secondary" data-back>Go Back</button>
+    </div>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

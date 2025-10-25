@@ -1,44 +1,86 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 002</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Neon Glitch Grid</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(74, 90%, 60%);
+    :root {
+      --bg-1: #0b0c10;
+      --bg-2: #0f1226;
+      --accent: #7cffd9;
+      --accent-2: #ff5ea8;
     }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(60% 80% at 70% 20%, #10143a 0%, transparent 60%),
+                  radial-gradient(50% 60% at 10% 80%, #0d1a20 0%, transparent 60%),
+                  linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      position: relative;
+      overflow: hidden;
+    }
+    /* Grid overlay */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        linear-gradient(transparent 23px, rgba(255,255,255,.06) 24px),
+        linear-gradient(90deg, transparent 23px, rgba(255,255,255,.06) 24px);
+      background-size: 24px 24px;
+      mask: radial-gradient(ellipse at center, black 40%, transparent 75%);
+      pointer-events: none;
+    }
+    .wrap {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: clamp(20px, 4vw, 64px);
+    }
+    .panel {
+      width: min(1000px, 94vw);
+      background: color-mix(in oklab, #121429 90%, transparent);
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(124,255,217,.18);
+      padding: clamp(28px, 4vw, 64px);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::after {
+      content: ""; position: absolute; inset: -20% -10% auto -10%; height: 80%;
+      background: conic-gradient(from 180deg, transparent, color-mix(in srgb, var(--accent), white 12%), transparent);
+      filter: blur(22px) saturate(1.2);
+      opacity: .35;
+      transform: translateY(-10%) rotate(-6deg);
+      pointer-events: none;
+    }
+    .eyebrow { color: #96a1ff; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
+    .title { font-size: clamp(70px, 14vw, 180px); line-height: .8; letter-spacing: -0.04em; position: relative; }
+    .title::before, .title::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+    .title::before { color: var(--accent); mix-blend-mode: screen; transform: translate(1px, 0); animation: g1 1.6s infinite steps(2); }
+    .title::after  { color: var(--accent-2); mix-blend-mode: screen; transform: translate(-1px, 0); animation: g2 1.8s infinite steps(2); }
+    @keyframes g1 { 10%{clip-path: inset(0 0 74% 0)} 30%{clip-path: inset(40% 0 0 0)} 60%{clip-path: inset(0 0 14% 0)} 80%{clip-path: inset(70% 0 0 0)} }
+    @keyframes g2 { 20%{clip-path: inset(0 0 60% 0)} 40%{clip-path: inset(25% 0 0 0)} 70%{clip-path: inset(0 0 35% 0)} 90%{clip-path: inset(54% 0 0 0)} }
+    .subtitle { margin-top: 10px; color: #b8bfd9; font-size: clamp(16px, 2vw, 20px); }
+    .actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .accent-line { position: absolute; inset: auto -30% 0 -30%; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .5; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
+<body>
+  <main class="wrap">
+    <section class="panel">
+      <div class="accent-line"></div>
+      <span class="eyebrow">Route Missing</span>
+      <h1 class="title" data-text="404">404</h1>
+      <p class="subtitle">We couldn’t find that page. It may have moved or never existed.</p>
+      <div class="actions">
         <a class="btn" href="/">Go Home</a>
         <button class="btn secondary" data-back>Go Back</button>
       </div>
     </section>
   </main>
 
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
 

@@ -1,44 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 012</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Orbital Rings</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(84, 90%, 60%);
-    }
+    :root { --bg:#0f111a; --ring:#7cf; --ring2:#ff6ea8; }
+    body { min-height:100vh; margin:0; background: radial-gradient(60% 80% at 80% 10%, #161c3a 0%, transparent 60%), linear-gradient(135deg, #0b0e16, var(--bg)); display:grid; place-items:center; padding:32px; overflow:hidden; }
+    .stage { position:relative; width:min(900px, 92vw); aspect-ratio: 16/9; display:grid; place-items:center; }
+    .orbit { position:absolute; border-radius:50%; border:2px dashed rgba(124,207,255,.35); width:90%; height:90%; animation: spin 18s linear infinite; }
+    .orbit:nth-child(2) { width:70%; height:70%; border-style: solid; border-color: rgba(255,110,168,.25); animation-duration: 12s; }
+    .orbit:nth-child(3) { width:50%; height:50%; border-style: dotted; border-color: rgba(124,207,255,.2); animation-duration: 8s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .content { position:relative; text-align:center; background: rgba(20,22,36,.5); border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius:16px; padding:28px; box-shadow: var(--shadow); }
+    .title { font-size: clamp(64px, 12vw, 160px); line-height:.85; letter-spacing:-0.035em; }
+    .subtitle { color:#b9c2d8; margin-top:10px; }
+    .actions { margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
-        <a class="btn" href="/">Go Home</a>
-        <button class="btn secondary" data-back>Go Back</button>
+<body>
+  <main class="stage">
+    <div class="orbit"></div>
+    <div class="orbit"></div>
+    <div class="orbit"></div>
+    <section class="content">
+      <h1 class="title">404</h1>
+      <p class="subtitle">This page drifted out of orbit.</p>
+      <div class="actions">
+        <a class="btn" href="/">Home</a>
+        <button class="btn secondary" data-back>Back</button>
       </div>
     </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-

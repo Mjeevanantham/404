@@ -1,44 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="default" data-effect="glitch neon">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 – Template 006</title>
-  <!-- Base, shared resets and watermark styles -->
+  <title>404 – Split Hero</title>
   <link rel="stylesheet" href="../../assets/css/base.css" />
-  <!-- Themed effects (glitch, neon, blueprint, terminal, etc.) -->
-  <link rel="stylesheet" href="../../assets/css/themes.css" />
   <style>
-    :root { 
-      /* Page theme colors (customize as needed) */
-      --page-bg: #0f0f14;
-      --accent: hsl(222, 90%, 60%);
-    }
+    :root { --bg: #0f0f14; --left: #151824; --right: #0b575a; }
+    body { min-height: 100vh; background: var(--bg); }
+    .split { min-height: 100vh; display: grid; grid-template-columns: 1.1fr .9fr; }
+    .left { background: radial-gradient(100% 120% at 20% 30%, #1a1f35 0%, transparent 60%), var(--left); padding: clamp(24px, 5vw, 80px); display: grid; align-content: center; gap: 14px; }
+    .right { background: linear-gradient(135deg, #0b4a4d, #0b575a); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .right .big { font-size: clamp(100px, 22vw, 320px); font-weight: 900; letter-spacing: -0.04em; color: rgba(255,255,255,.12); transform: rotate(-12deg) translateY(6%); }
+    .kicker { color: #7ee1ff; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+    h1 { font-size: clamp(46px, 6vw, 72px); line-height: .95; }
+    .lead { color: #b7c0d1; max-width: 50ch; }
+    .actions { margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>
-<body class="themed-frame">
-  <!-- Optional visual layers controlled by data-effect on <html> -->
-  <div class="fx-layer fx-crt"></div>
-  <div class="fx-layer fx-bloom"></div>
-
-  <main class="themed-center">
-    <section class="themed-card">
-      <!-- Title supports glitch/neon via data-effect attribute -->
-      <h1 class="themed-title" data-text="404">404</h1>
-      <p class="themed-subtitle">The page you’re looking for doesn’t exist.</p>
-      <div class="themed-actions">
+<body>
+  <main class="split">
+    <section class="left">
+      <span class="kicker">Page not found</span>
+      <h1>We lost that page in the split.</h1>
+      <p class="lead">The link you followed might be broken or the page may have been removed. Try returning home or the previous page.</p>
+      <div class="actions">
         <a class="btn" href="/">Go Home</a>
         <button class="btn secondary" data-back>Go Back</button>
       </div>
     </section>
+    <section class="right">
+      <div class="big" aria-hidden="true">404</div>
+    </section>
   </main>
-
-  <!-- Built by Jeeva watermark (keep for attribution; remove if needed) -->
   <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a></div>
-
-  <!-- Shared helpers -->
   <script src="../../assets/js/base.js"></script>
-  <script src="../../assets/js/theme.js"></script>
 </body>
 </html>
-
