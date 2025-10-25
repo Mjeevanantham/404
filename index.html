@@ -1,101 +1,122 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-949YZ5BXQL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 Templates – Built by Jeeva</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <style>
+    .hero { text-align: center; padding: 48px 20px 8px; }
+    .hero h1 { font-size: clamp(40px, 7vw, 72px); letter-spacing: -0.02em; margin: 0; }
+    .hero p { color: var(--muted); margin-top: 12px; }
 
-  gtag('config', 'G-949YZ5BXQL');
-</script>
-  <meta charset="UTF-8">
-  <title>Jeevanantham M - 404 Page</title>
-  <link rel="stylesheet" href="./style.css">
-
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); padding: 20px; width: min(1200px, 94vw); margin: 0 auto 60px; }
+    .card-item { background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .thumb { aspect-ratio: 16/10; background: linear-gradient(120deg, rgba(108,99,255,.25), rgba(108,99,255,.05)); display: grid; place-items: center; color: rgba(255,255,255,.4); font-weight: 700; font-size: 24px; }
+    .thumb small { font-weight: 600; opacity: .7; }
+    .meta { padding: 14px 14px 16px; display: grid; gap: 6px; }
+    .meta h3 { margin: 0; font-size: 16px; }
+    .meta p { margin: 0; color: var(--muted); font-size: 13px; }
+    .meta .actions { margin-top: 8px; }
+  </style>
 </head>
-<body>
-<!-- partial:index.partial.html -->
-<!-- about -->
-<div class="about">
-   <a class="bg_links social portfolio" href="https://jeevanantham.site" target="_blank">
-      <span class="icon"></span>
-   </a>
-   <!-- <a class="bg_links social dribbble" href="https://dribbble.com/rafaelalucas" target="_blank">
-      <span class="icon"></span>
-   </a> -->
-   <a class="bg_links social linkedin" href="https://www.linkedin.com/in/jeevananthamm/" target="_blank">
-      <span class="icon"></span>
-   </a>
-   <a class="bg_links logo"></a>
-</div>
-<!-- end about -->
+<body class="page">
+  <main class="center">
+    <div class="card hero">
+      <h1>404 Templates</h1>
+      <p>50 creative, production-ready 404 pages. Copy, paste, ship.</p>
+      <div class="actions">
+        <a class="btn" href="#templates">Browse templates</a>
+        <a class="btn secondary" href="#usage">Usage</a>
+        <a class="btn ghost" href="https://github.com/" target="_blank" rel="noopener">Star on GitHub</a>
+      </div>
+    </div>
 
-    <nav>
-        <div class="menu">
-            <p class="website_name">JEEVANANTHAM M</p>
-            <div class="menu_links">
-                <a href="" class="link">about</a>
-                <a href="https://www.linkedin.com/in/jeevananthamm/" class="link">LinkedIn</a>
-                <a href="mailto:mjeevanantham2024@gmail.com" class="link">Mail Me</a>
-            </div>
-            <div class="menu_icon">
-                <span class="icon"></span>
-            </div>
+    <section id="templates" class="grid" aria-label="Template Gallery">
+      <!-- Items are static for now; thumbnails optional -->
+      <article class="card-item">
+        <a class="thumb" href="./templates/001-parallax-aurora/" aria-label="Open template 001">
+          001<br><small>Parallax Aurora</small>
+        </a>
+        <div class="meta">
+          <h3>001 · Parallax Aurora</h3>
+          <p>Animated pieces with parallax depth and soft glow.</p>
+          <div class="actions">
+            <a class="btn" href="./templates/001-parallax-aurora/">Preview</a>
+            <a class="btn secondary" href="./templates/001-parallax-aurora/index.html" download>Download</a>
+          </div>
         </div>
-    </nav>
+      </article>
 
-    <section class="wrapper">
-
-        <div class="container">
-
-            <div id="scene" class="scene" data-hover-only="false">
-
-
-                <div class="circle" data-depth="1.2"></div>
-
-                <div class="one" data-depth="0.9">
-                    <div class="content">
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                    </div>
-                </div>
-
-                <div class="two" data-depth="0.60">
-                    <div class="content">
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                    </div>
-                </div>
-
-                <div class="three" data-depth="0.40">
-                    <div class="content">
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                        <span class="piece"></span>
-                    </div>
-                </div>
-
-                <p class="p404" data-depth="0.50">Oops!</p>
-                <p class="p404" data-depth="0.10">Oops!</p>
-
-            </div>
-
-            <div class="text">
-                <article>
-                    <p>It's not you, it's me . <br> Currently working in my portfolio !!</p>
-                    <button id="back">Go Back</button>
-                </article>
-            </div>
-
+      <!-- Auto-generated themed templates 002–050 -->
+      
+      <article class="card-item">
+        <a class="thumb" href="./templates/002-themed/" aria-label="Open template 002">002<br><small>Themed</small></a>
+        <div class="meta"><h3>002 · Themed</h3><p>Glitch + neon styled 404 page.</p>
+          <div class="actions"><a class="btn" href="./templates/002-themed/">Preview</a><a class="btn secondary" href="./templates/002-themed/index.html" download>Download</a></div>
         </div>
+      </article>
+      <article class="card-item">
+        <a class="thumb" href="./templates/003-themed/" aria-label="Open template 003">003<br><small>Themed</small></a>
+        <div class="meta"><h3>003 · Themed</h3><p>Glitch + neon styled 404 page.</p>
+          <div class="actions"><a class="btn" href="./templates/003-themed/">Preview</a><a class="btn secondary" href="./templates/003-themed/index.html" download>Download</a></div>
+        </div>
+      </article>
+      <article class="card-item">
+        <a class="thumb" href="./templates/004-themed/" aria-label="Open template 004">004<br><small>Themed</small></a>
+        <div class="meta"><h3>004 · Themed</h3><p>Glitch + neon styled 404 page.</p>
+          <div class="actions"><a class="btn" href="./templates/004-themed/">Preview</a><a class="btn secondary" href="./templates/004-themed/index.html" download>Download</a></div>
+        </div>
+      </article>
+      <article class="card-item">
+        <a class="thumb" href="./templates/005-themed/" aria-label="Open template 005">005<br><small>Themed</small></a>
+        <div class="meta"><h3>005 · Themed</h3><p>Glitch + neon styled 404 page.</p>
+          <div class="actions"><a class="btn" href="./templates/005-themed/">Preview</a><a class="btn secondary" href="./templates/005-themed/index.html" download>Download</a></div>
+        </div>
+      </article>
+      
+      <!-- Template cards continue similarly up to 050 -->
+      
     </section>
-<!-- partial -->
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script><script  src="./script.js"></script>
 
+    <div id="usage" class="card" style="margin: 0 20px 80px;">
+      <h2 class="title" style="font-size: clamp(28px, 4vw, 36px);">Usage</h2>
+      <p class="subtitle">Choose a template, copy the HTML/CSS/JS into your project, and set your server/router to serve it for 404s. Each template includes comments for quick customization.</p>
+      <div class="actions">
+        <a class="btn" href="#templates">Pick a template</a>
+        <a class="btn secondary" href="./CONTRIBUTING.md">Contribute</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="watermark">Built by <a href="https://jeevanantham.site" target="_blank" rel="noopener">Jeeva</a> · <span class="js-year"></span></div>
+  <script src="./assets/js/base.js"></script>
+  <script>
+    // Render template cards 002–050
+    (function () {
+      var grid = document.getElementById('templates');
+      if (!grid) return;
+      function pad(n) { return String(n).padStart(3, '0'); }
+      for (var i = 2; i <= 50; i++) {
+        var id = pad(i);
+        var article = document.createElement('article');
+        article.className = 'card-item';
+        article.innerHTML = [
+          '<a class="thumb" href="./templates/' + id + '-themed/" aria-label="Open template ' + id + '">',
+          id + '<br><small>Themed</small>',
+          '</a>',
+          '<div class="meta">',
+          '<h3>' + id + ' · Themed</h3>',
+          '<p>Glitch + neon styled 404 page.</p>',
+          '<div class="actions">',
+          '<a class="btn" href="./templates/' + id + '-themed/">Preview</a>',
+          '<a class="btn secondary" href="./templates/' + id + '-themed/index.html" download>Download</a>',
+          '</div>',
+          '</div>'
+        ].join('');
+        grid.appendChild(article);
+      }
+    })();
+  </script>
 </body>
 </html>

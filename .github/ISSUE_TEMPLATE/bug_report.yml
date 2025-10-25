@@ -1,0 +1,5 @@
+name: Bug report
+description: Report a bug
+title: '[bug]: '
+labels: ['bug']
+

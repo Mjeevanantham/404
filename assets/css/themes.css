@@ -1,0 +1,104 @@
+/* Theme-driven 404 template styles
+   Built by Jeeva • MIT License
+   This file defines effect layers and themeable pieces shared by themed templates.
+*/
+
+/* Frame and layout for themed templates */
+.themed-frame {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--page-bg, var(--background));
+  position: relative;
+  overflow: hidden;
+}
+
+.themed-center {
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 40px);
+}
+
+.themed-card {
+  width: min(900px, 94vw);
+  padding: clamp(20px, 3vw, 56px);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 96%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.themed-title {
+  font-size: clamp(64px, 12vw, 160px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: .85;
+}
+
+.themed-subtitle { margin-top: 12px; color: var(--muted); font-size: clamp(16px, 2.5vw, 20px); }
+.themed-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Effect layers (toggle via [data-effect]) */
+.fx-layer { position: absolute; inset: -2px; pointer-events: none; }
+
+/* CRT scanlines */
+[data-effect*="crt"] .fx-crt::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+  animation: crt-flicker 4s infinite steps(2);
+}
+@keyframes crt-flicker { 50% { opacity: .85; } }
+
+/* Glitch text effect for title */
+[data-effect*="glitch"] .themed-title {
+  position: relative;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent), #fff 20%);
+}
+[data-effect*="glitch"] .themed-title::before,
+[data-effect*="glitch"] .themed-title::after {
+  content: attr(data-text);
+  position: absolute; inset: 0; pointer-events: none;
+}
+[data-effect*="glitch"] .themed-title::before { color: #f30; transform: translate(1px,0); mix-blend-mode: screen; animation: glitch-x 2s infinite linear; }
+[data-effect*="glitch"] .themed-title::after  { color: #0ff; transform: translate(-1px,0); mix-blend-mode: screen; animation: glitch-y 1.6s infinite linear; }
+@keyframes glitch-x { 10%{transform:translate(2px,0)} 20%{transform:translate(-2px,0)} 30%{transform:translate(3px,0)} 40%{transform:translate(-1px,0)} 50%{transform:translate(0,0)} }
+@keyframes glitch-y { 15%{clip-path: inset(0 0 70% 0)} 35%{clip-path: inset(30% 0 0 0)} 55%{clip-path: inset(60% 0 10% 0)} 75%{clip-path: inset(10% 0 60% 0)} 100%{clip-path: inset(0 0 0 0)} }
+
+/* Neon glow */
+[data-effect*="neon"] .themed-title {
+  color: #fff;
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--accent), #fff 20%),
+    0 0 18px color-mix(in srgb, var(--accent), #fff 10%),
+    0 0 42px var(--accent);
+  animation: neon-pulse 3.6s ease-in-out infinite;
+}
+@keyframes neon-pulse { 50% { filter: brightness(1.15); } }
+
+/* Bloom overlay */
+[data-effect*="bloom"] .fx-bloom { filter: blur(18px) saturate(1.3) brightness(1.1); opacity: .14; background: var(--accent); }
+
+/* Scanlines standalone */
+[data-effect*="scanlines"] .fx-scanlines::after { content: ""; position: absolute; inset:0; background: repeating-linear-gradient( to bottom, rgba(0,0,0,.35) 0px, rgba(0,0,0,.35) 1px, transparent 2px, transparent 4px ); opacity: .2; }
+
+/* Terminal style adjustments */
+[data-effect*="terminal"] .themed-card { background: #0b0b12; outline: 1px solid rgba(0,255,0,.2); box-shadow: 0 0 0 1px rgba(0,255,0,.1), inset 0 0 24px rgba(0,255,0,.05); }
+[data-effect*="terminal"] .themed-title, [data-effect*="terminal"] .themed-subtitle { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+/* Blueprint grid background */
+[data-effect*="blueprint"] .themed-frame { background:
+  linear-gradient(transparent 24px, rgba(255,255,255,.06) 25px),
+  linear-gradient(90deg, transparent 24px, rgba(255,255,255,.06) 25px),
+  var(--page-bg, #0a2240);
+  background-size: 25px 25px, 25px 25px, auto;
+}
+
